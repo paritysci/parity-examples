@@ -1,0 +1,12 @@
+{
+  "name": "parity-examples-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx biodata-and-compute.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

@@ -1,0 +1,2 @@
+# Zero external dependencies required — all Python examples use the standard library.
+# Optional: install requests if you prefer using requests in your own scripts.
