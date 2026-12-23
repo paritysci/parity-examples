@@ -1,12 +1,14 @@
 # Parity Examples
 
-**In silico speed. In vitro truth.**
+**The cloud for computational and physical science.**
 
-Starter scripts, MCP client configurations, and end-to-end closed-loop workflows for **[Parity](https://www.paritysci.com)**:
+Compute and physical lab execution for modern science. Run models, order real experiments, get structured data back. Starting with proteins.
 
-- **[Parity Compute](https://compute.paritysci.com)** — Pay-as-you-go REST API & Web Console for **42 verified scientific AI models** (Boltz-2, Chai-1, Protenix, AlphaFold2, RFdiffusion, ProteinMPNN, DiffDock, AutoDock Vina, Evo 2, MatterGen, and more) with Managed MSA and free reference databases (UniProt, RCSB PDB, AlphaFold DB).
-- **[Parity Lab](https://lab.paritysci.com)** — Managed wet-lab protein assays (`protein-production`, `bli-screening`, `spr-binding`, `developability`, `enzyme-performance`) with standardized PDF reports, 4-table CSV exports, and multi-concentration sensorgram curves.
-- **[Parity Unified MCP](https://mcp.paritysci.com)** — Single-URL Streamable HTTP MCP gateway (`https://mcp.paritysci.com`) exposing **31 namespaced tools** across Bio-Data, Compute, and Lab under one OAuth 2.1 + PKCE connection.
+Starter scripts, MCP client configurations, and end-to-end workflows for **[Parity](https://www.paritysci.com)**:
+
+- **[Parity Compute](https://compute.paritysci.com)** — Pay-as-you-go REST API & Workbench for **55 verified scientific AI models** (Boltz-2, Chai-1, Protenix, AlphaFold2, RFdiffusion, ProteinMPNN, DiffDock, AutoDock Vina, Evo 2, MatterGen, and more) with Managed MSA and free reference databases (UniProt, RCSB PDB, AlphaFold DB).
+- **[Parity Lab](https://lab.paritysci.com)** — Managed wet-lab protein assays (`binding`, `protein-production`, `developability`, `enzyme-performance`) with standardized PDF reports, 4-table CSV exports, and BLI sensorgrams / nanoDSF curves.
+- **[Parity MCP](https://mcp.paritysci.com)** — Single-URL Streamable HTTP MCP gateway (`https://mcp.paritysci.com`) exposing **33 namespaced tools** across Reference Data, Compute, and Lab under one OAuth 2.1 + PKCE connection.
 
 ---
 
@@ -14,11 +16,11 @@ Starter scripts, MCP client configurations, and end-to-end closed-loop workflows
 
 ### 1. Connect Claude, Cursor, or VS Code via MCP (Zero Code)
 
-Point any MCP client to **`https://mcp.paritysci.com`** (no `/mcp` suffix). Nine public bio-data, model catalog, and cost estimation tools work without sign-in; OAuth unlocks Compute execution and Lab order/results tools.
+Point any MCP client to **`https://mcp.paritysci.com`** (no `/mcp` suffix). Nine public reference data, model catalog, and cost estimation tools work without sign-in; OAuth unlocks Compute execution and Lab order/results tools.
 
 - [MCP setup configs & sample closed-loop prompts →](mcp/README.md)
 
-### 2. Free Reference Bio-Data Lookup (No API Key Required)
+### 2. Free Reference Data Lookup (No API Key Required)
 
 ```bash
 python3 python/01_biodata_lookup.py
@@ -42,7 +44,7 @@ export PARITY_COMPUTE_API_KEY="pc_live_..."
 python3 python/03_binder_design_to_wetlab.py
 ```
 
-Demonstrates a complete workflow: fetch target structure → design backbones (`rfdiffusion`) → inverse-fold sequences (`proteinmpnn`) → co-fold & score (`boltz-2`) → export a Parity Lab sample CSV ready for [Protein Production](https://lab.paritysci.com/services/protein-production) and [SPR Binding](https://lab.paritysci.com/services/spr-binding).
+Demonstrates a complete workflow: fetch target structure → design backbones (`rfdiffusion`) → inverse-fold sequences (`proteinmpnn`) → co-fold & score (`boltz-2`) → export a Parity Lab sample CSV ready for [Protein Production](https://lab.paritysci.com/services/protein-production) and [Binding & Kinetics](https://lab.paritysci.com/services/binding).
 
 ### 5. TypeScript / Node 22+ Quickstart
 
@@ -60,15 +62,15 @@ npx tsx biodata-and-compute.ts
 | [`mcp/`](mcp/) | Copy-paste MCP configs for Claude Desktop, Claude Code, Cursor, and VS Code + closed-loop agent prompts |
 | [`python/01_biodata_lookup.py`](python/01_biodata_lookup.py) | Free UniProt, RCSB PDB (3D docking boxes), and AlphaFold DB lookups (zero API key) |
 | [`python/02_boltz2_structure_prediction.py`](python/02_boltz2_structure_prediction.py) | Cost estimation, job submission, polling, and artifact download for Boltz-2 |
-| [`python/03_binder_design_to_wetlab.py`](python/03_binder_design_to_wetlab.py) | In-silico binder design pipeline outputting a Parity Lab wet-lab import CSV |
-| [`typescript/biodata-and-compute.ts`](typescript/biodata-and-compute.ts) | Zero-dependency `fetch` example for Bio-Data + Compute REST API |
+| [`python/03_binder_design_to_wetlab.py`](python/03_binder_design_to_wetlab.py) | Computational binder design pipeline outputting a Parity Lab wet-lab import CSV |
+| [`typescript/biodata-and-compute.ts`](typescript/biodata-and-compute.ts) | Zero-dependency `fetch` example for Reference Data + Compute REST API |
 
 ---
 
 ## Documentation & Links
 
 - **Website:** [https://www.paritysci.com](https://www.paritysci.com)
-- **Model Catalog (42 Models):** [https://compute.paritysci.com/models](https://compute.paritysci.com/models)
+- **Model Catalog (55 Models):** [https://compute.paritysci.com/models](https://compute.paritysci.com/models)
 - **Technical Guides:** [https://compute.paritysci.com/docs/guides](https://compute.paritysci.com/docs/guides)
 - **Wet-Lab Assays & Deliverables:** [https://lab.paritysci.com/pricing](https://lab.paritysci.com/pricing) · [https://lab.paritysci.com/deliverables](https://lab.paritysci.com/deliverables)
 - **Solutions:** [Antibody Discovery](https://www.paritysci.com/solutions/antibody-discovery) · [Enzyme Engineering](https://www.paritysci.com/solutions/enzyme-engineering) · [AI Agents for Science](https://www.paritysci.com/solutions/ai-agents-for-science)
