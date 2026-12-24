@@ -8,7 +8,7 @@ Starter scripts, MCP client configurations, and end-to-end workflows for **[Pari
 
 - **[Parity Compute](https://compute.paritysci.com)** — Pay-as-you-go REST API & Workbench for **55 verified scientific AI models** (Boltz-2, Chai-1, Protenix, AlphaFold2, RFdiffusion, ProteinMPNN, DiffDock, AutoDock Vina, Evo 2, MatterGen, and more) with Managed MSA and free reference databases (UniProt, RCSB PDB, AlphaFold DB).
 - **[Parity Lab](https://lab.paritysci.com)** — Managed wet-lab protein assays (`binding`, `protein-production`, `developability`, `enzyme-performance`) with standardized PDF reports, 4-table CSV exports, and BLI sensorgrams / nanoDSF curves.
-- **[Parity MCP](https://mcp.paritysci.com)** — Single-URL Streamable HTTP MCP gateway (`https://mcp.paritysci.com`) exposing **33 namespaced tools** across Reference Data, Compute, and Lab under one OAuth 2.1 + PKCE connection.
+- **[Parity MCP](https://mcp.paritysci.com)** — Single-URL Streamable HTTP MCP gateway (`https://mcp.paritysci.com`) exposing **36 namespaced tools** across Reference Data, Compute (including homogeneous batch tools), and Lab under one OAuth 2.1 + PKCE connection.
 
 ---
 
@@ -46,7 +46,17 @@ python3 python/03_binder_design_to_wetlab.py
 
 Demonstrates a complete workflow: fetch target structure → design backbones (`rfdiffusion`) → inverse-fold sequences (`proteinmpnn`) → co-fold & score (`boltz-2`) → export a Parity Lab sample CSV ready for [Protein Production](https://lab.paritysci.com/services/protein-production) and [Binding & Kinetics](https://lab.paritysci.com/services/binding).
 
-### 5. TypeScript / Node 22+ Quickstart
+### 5. Closed-Loop Agent Starter Kit (`protein-design-starter/`)
+
+```bash
+cd protein-design-starter
+export PARITY_API_KEY="lgc_..."
+uv run python scripts/run_loop.py --config configs/tfr1_smoke.yaml --out-dir runs/tfr1_smoke
+```
+
+Drop-in `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and 5-stage TfR1 binder campaign (`rfdiffusion` → `ligandmpnn` batch → `boltz-2` batch with shared target chain & `msa: "empty"` on synthetic binders → `foldseek`/`propka3`/`pkai` batches with server-side `chains: ["B"]` slicing → validated submission CSV) powered by `parity-cli`.
+
+### 6. TypeScript / Node 22+ Quickstart
 
 ```bash
 cd typescript
@@ -63,6 +73,7 @@ npx tsx biodata-and-compute.ts
 | [`python/01_biodata_lookup.py`](python/01_biodata_lookup.py) | Free UniProt, RCSB PDB (3D docking boxes), and AlphaFold DB lookups (zero API key) |
 | [`python/02_boltz2_structure_prediction.py`](python/02_boltz2_structure_prediction.py) | Cost estimation, job submission, polling, and artifact download for Boltz-2 |
 | [`python/03_binder_design_to_wetlab.py`](python/03_binder_design_to_wetlab.py) | Computational binder design pipeline outputting a Parity Lab wet-lab import CSV |
+| [`protein-design-starter/`](protein-design-starter/) | Clean-room Layer 1 starter kit (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`) and 5-stage closed-loop TfR1 binder pipeline using `parity://` chaining, server-side slicing, and per-chain Managed MSA dedup |
 | [`typescript/biodata-and-compute.ts`](typescript/biodata-and-compute.ts) | Zero-dependency `fetch` example for Reference Data + Compute REST API |
 
 ---

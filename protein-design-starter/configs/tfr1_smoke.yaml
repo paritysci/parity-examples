@@ -1,0 +1,42 @@
+name: tfr1-apical-smoke
+target:
+  name: Human TfR1 apical domain (UniProt P02786, res 189-383)
+  uniprot_id: P02786
+  chain_id: A
+  sequence: KIQVKDSAQNSVIIVDKNGRLVYLVENPGGYVAYSKAATVTGKLVHANFGTKKDFEDLYTPVNGSIVIVRAGKITFAEKVANAESLNAIGVLIYMDQTKFPIVNAELSFFGHAHLGTGDPYTPGFPSFNHTQFPPSRSSGLPNIPVQTISRAAAEKLFGNMEGDCPSDWKTDSTCRMVTSESKNVKLTVSNVLKE
+
+binder:
+  chain_id: B
+  molecule_class: protein
+  contig: "70-70"
+  num_backbones: 2
+  diffuser_T: 25
+  seqs_per_backbone: 2
+  mpnn_model_type: soluble_mpnn
+  mpnn_temperature: 0.1
+  seed: 42
+
+cofold:
+  model: boltz-2
+  preset: standard
+  msa_mode: managed
+  output_format: mmcif
+  top_k: 2
+  max_budget_usd: 1.50
+
+triage:
+  top_k: 2
+  foldseek_database: pdb
+  foldseek_alignment_type: tmalign
+  forbidden_pdb_ids:
+    - "6WRV"
+    - "3DS18"
+  ph: 7.4
+  reference_ph: 6.0
+  pkai_variant: "pKAI+"
+  max_batch_budget_usd: 0.50
+
+submission:
+  max_rows: 20
+  min_length: 10
+  max_length: 250
